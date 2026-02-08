@@ -12,11 +12,27 @@
 // the next state for a given event. If there is no transition defined, that
 // entry should be NST ("no state").
 static state_t const _transitions[NUM_STATES][NUM_EVENTS] = {
-};
+//Token Pipe Newline
+  {Command, NST, NST}, // Init 
+  {Arguments2, Make_Pipe, Term}, // Command 
+  {Arguments, Make_Pipe, Term}, // Arguments
+  {Command, NST, NST}, // Make_pipe
+  {NST, NST, NST}; // Term
+}
 
 // TODO: Create a table mapping states/events to the effect functions. If
 // there is no valid transition, the entry here would be NULL because actions
 // are function pointers.
+static state_t const _effect[NUM_STATES][NUM_EVENTS] = 
+{
+//Token Pipe Newline
+{ , , },// Init 
+{, , }, // Command 
+{, , }, // Arguments
+{, , }, // Make_pipe
+{, , }; // Term
+
+}
 
 /* Create an instance of an FSM and initialize its fields as appropriate.
    Some fields are common to most FSMs (such as an initial state or a
@@ -29,6 +45,10 @@ cmdline_init (void)
   return NULL;
 }
 
+
+transition(fsm_t fsm*, event_t event){
+  
+}
 // TODO: Create a transition function that is specific to this type
 // of FSM. This function needs to take an fsm_t* and an event, returning
 // both the new state and the effect to perform (the latter is returned

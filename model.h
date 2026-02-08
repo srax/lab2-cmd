@@ -44,22 +44,22 @@ bool handle_event (fsm_t *, event_t);
 // Events
 typedef enum
 {
-  TOKEN,   // normal command-line token
-  PIPE,    // vertical bar character
-  NEWLINE, // newline at the end of the command
-  NIL      // invalid non-event
+  TOKEN,   // normal command-line token 0
+  PIPE,    // vertical bar character 1
+  NEWLINE, // newline at the end of the command 2
+  NIL      // invalid non-event  3
 } cmdevt_t;
 #define NUM_EVENTS NIL
 
 // States
 typedef enum
 {
-  Init,      // initial state
-  Command,   // establishing the command name
-  Arguments, // building the argument list
-  Make_Pipe, // linking the commands together for a pipe
-  Term,      // terminal state (execute program or error)
-  NST        // invalid non-state
+  Init,      // initial state 0
+  Command,   // establishing the command name 1
+  Arguments, // building the argument list 2
+  Make_Pipe, // linking the commands together for a pipe 3
+  Term,      // terminal state (execute program or error) 4
+  NST        // invalid non-state 5 
 } cmdst_t;
 #define NUM_STATES NST
 

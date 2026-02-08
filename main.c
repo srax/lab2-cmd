@@ -36,6 +36,15 @@ main (int argc, char **argv)
   fsm_t *cmdmodel = cmdline_init ();
   if (cmdmodel == NULL)
     return EXIT_FAILURE;
+  else
+  char *token = strtok(argv[1], " ");
+  cmdmodel.
+
+
+
+
+
+
 
   // TODO: Change this to split the string into tokens, where
   // each token is an event that needs to be handled. After
